@@ -57,3 +57,5 @@ Machine-readable evidence is in the `results/` files listed above. Per-case `.in
 
 * Agreement with old source variants (for example `gort_model/model/gort_lidar.f90`) beyond the historical outputs that happen to be in the folders.
 * Scientific accuracy of GORT against lidar.
+
+`make_gui_screenshots.py` (Windows) opens the GUI for about a minute, drives it through its own methods and saves the documentation screenshots to `gort-core/docs/images/`.

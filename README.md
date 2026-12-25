@@ -48,6 +48,12 @@ print(result.height_levels[:3], result.wvfm[:3])
 python analysis/translation/gort_compare_gui.py      # needs matplotlib
 ```
 
+![GORT comparison GUI: two-cohort TEAK plot, Fortran and Python waveforms identical](gort-core/docs/images/gui_teak_comparison.png)
+
+*A two-cohort TEAK plot run in both Fortran builds and Python: the waveforms overlap, the right panel shows the two
+cohorts' foliage profiles and their sum, and the message box confirms 448/448 values identical.
+[More screenshots in the user guide.](gort-core/USAGE.md#8-the-comparison-gui)*
+
 * **Enter your own inputs** in an editable table (one row per cohort, 12 parameters with units), or load/save `.in` files.
 * **Real examples:** multi-cohort TEAK plots with their original Fortran outputs, and HARV plots.
 * **Run Fortran and Python** on the same input: 64-bit build vs Python double, and the Fortran as written (32-bit) vs Python single.

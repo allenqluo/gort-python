@@ -126,6 +126,7 @@ class App(tk.Tk):
         self.match_label = tk.Label(right, textvariable=self.match_text, font=("Consolas", 10, "bold"),
                                     anchor="w", justify="left", relief="groove", padx=8, pady=6, bg="#f4f4f4")
         self.match_label.pack(side="bottom", fill="x")
+        self.match_label.bind("<Configure>", lambda e: self.match_label.configure(wraplength=max(200, e.width - 20)))
         self.canvas.get_tk_widget().pack(fill="both", expand=True)
         bottom.add(right, weight=3)
 
@@ -190,6 +191,7 @@ class App(tk.Tk):
         if path:
             try:
                 self.load_profiles(gb.load_profiles(path))
+                self.example.set("")
             except Exception as exc:
                 messagebox.showerror("Cannot read input", str(exc))
 
@@ -291,6 +293,7 @@ class App(tk.Tk):
             inp, found, note = None, None, ""
         if found:
             self.load_profiles(found)
+            self.example.set("")
             source = f"{inp}" + (f" ({note})" if note else "") + " - verified against the output header"
         elif inp:
             if not messagebox.askyesno("Input does not match", f"{inp}\n{note}\n\nCompare with the profiles "
@@ -330,8 +333,13 @@ class App(tk.Tk):
         ax = self.figure.add_subplot(grid[0, 0])
         self._draw_cohorts(self.figure.add_subplot(grid[0, 1], sharey=ax))
         messages = []
+        legacy_ok = None
         if self.legacy is not None:
-            messages += self._draw_legacy(ax, field)
+            legacy_messages = self._draw_legacy(ax, field)
+            legacy_ok = any(", 0 differ," in m or "within the file's" in m for m in legacy_messages)
+            messages += legacy_messages
+            messages.append("(Old outputs were made with the 32-bit Fortran: Python single, or single + glibc expf for "
+                            "the Linux executable, is the expected match; double differs only by rounding.)")
         if self.python_only is not None:
             runs, reason = self.python_only
             for k, (prec, res) in enumerate(runs.items()):
@@ -364,7 +372,8 @@ class App(tk.Tk):
             self.match_label.configure(fg="darkorange3")
         elif messages:
             self.match_text.set(f"{self.plot_field.get()}{column}:\n" + "\n".join(messages))
-            ok = all(", 0 differ," in m or "within the file's" in m for m in messages)
+            ok = legacy_ok if legacy_ok is not None else all(", 0 differ," in m or "within the file's" in m
+                                                              for m in messages)
             self.match_label.configure(fg="darkgreen" if ok else "darkred")
         else:
             self.match_text.set("Run a comparison to see the agreement here.")

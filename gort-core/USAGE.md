@@ -216,6 +216,11 @@ python analysis/translation/gort_compare_gui.py
 
 The GUI lets you type or load GORT inputs and run both the **original Fortran** and the **Python** version on them. It then shows how closely they agree, as numbers and as plots. It can also check `.out` files that the original Fortran produced earlier.
 
+![The comparison GUI after running a two-cohort TEAK plot](docs/images/gui_teak_comparison.png)
+
+*TEAK_013 (two cohorts) run in both Fortran builds and Python. Left: run summary. Middle: waveform, Python line with
+Fortran markers on top. Right: each cohort's foliage profile and their sum. Bottom: agreement message, green = identical.*
+
 **What it can do**
 
 | Feature | Details |
@@ -240,6 +245,8 @@ Requirements:
 * Python with NumPy and matplotlib.
 * To run the Fortran: gfortran and the original Fortran source. **The Fortran source is not in the repository.** Put `gort_lidar.f90` (and `original_driver.f90`) in a folder, copy `analysis/translation/local_config.example.json` to `local_config.json` and set `fortran_dir` and `gfortran` there (or set the environment variables `GORT_FORTRAN_DIR` and `GORT_GFORTRAN`).
 * **Without the Fortran** the GUI still works. **3. Run Fortran + Python** runs Python only and plots the Python curves (solid line = double, dashed = single). The message box, in orange, says *No Fortran comparison* and gives the reason, for example where the source was expected.
+
+  ![Python-only run: orange message, no Fortran comparison](docs/images/gui_python_only.png)
 * Checking existing `.out` files (**Compare existing gort.out…**) needs neither gfortran nor the Fortran source.
 
 The window has four parts, from top to bottom: the input table, the build options, the run buttons, and the results (summary on the left, plots on the right).
@@ -319,6 +326,11 @@ It is green when everything agrees and red when values differ. It updates when y
 
 Use the matplotlib toolbar under the plot to zoom, pan or save the figure.
 
+![HARV_016, four cohorts, foliage profile view](docs/images/gui_harv_foliage.png)
+
+*HARV_016 (four cohorts) with **Plot:** set to the foliage profile. The cohort panel shows how the four layers add up to
+the two-peaked profile; Fortran and Python agree on all 228 values.*
+
 ### Checking an existing `.out` file (no Fortran needed)
 
 Press **Compare existing gort.out…** and pick a `.out` file made by the original program, for example from `Lidar Simulation/OrigGORTOutput/...` or `Tree Segmentation/Gort/Gort.out/...`.
@@ -330,6 +342,12 @@ Press **Compare existing gort.out…** and pick a `.out` file made by the origin
 The summary then shows, for Python double, single and single + glibc `expf` (the Linux maths library of the old executable), how many printed numbers are identical. For old outputs, **single + glibc expf** should give, for example, `1445/1445`. The plot shows the stored values (red dots) against Python. The message box under it gives, for each Python variant, how many of the plotted values print identically to the file.
 
 The `.out` file stores six decimals, so differences up to 5e-7 are only rounding.
+
+![Checking the stored TEAK_043 output against Python](docs/images/gui_existing_out.png)
+
+*The stored TEAK_043 output (red dots) against Python. Python single reproduces all 109 plotted waveform values as
+printed; double differs only by rounding, because the old outputs were made with the 32-bit Fortran. The box is green
+when any Python variant reproduces the file. The **Example:** box is empty because the input came from the file.*
 
 ### Files
 
