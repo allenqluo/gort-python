@@ -369,12 +369,14 @@ Compiled Fortran programs are kept in `results/gui_runs/_build/`. The GUI never 
 | `gamma` | (layers,) | Clumping factor of each layer (< 1: leaves are bunched into crowns, so the canopy is more open than evenly spread leaves would be) |
 | `waveform_defined` | (n,) | `False` where the waveform is undefined; see below |
 
-**Column 0 or 1?** `pgap`, `dpdz` and `wvfm` have two columns:
+**Column 0 or 1? (unclumped or clumped)** `pgap`, `dpdz` and `wvfm` have two columns. They differ only in how the leaves are assumed to be arranged when GORT works out how much laser light gets through:
 
-* column **0 = unclumped**: leaves spread evenly through the canopy layer
-* column **1 = clumped**: leaves concentrated in crowns, using `gamma`
+* column **0 = unclumped**: the leaves are spread evenly through the canopy layer, like a uniform fog of foliage. The gap probability is computed from the foliage profile `fp`.
+* column **1 = clumped**: in a real forest the leaves are bunched into tree crowns with open gaps between them, so for the same leaf area more light gets through. GORT describes this with the clumping factor `gamma` (one per layer, below 1 when leaves are bunched; it depends on crown size, tree density and foliage density). The gap probability is computed from the effective foliage profile `efp = gamma × fp`.
 
-The original Fortran program wrote **only column 0** to its `.out` file.
+The clumped canopy is more open, so the clumped column sends more energy to the lower canopy and gives a stronger ground return.
+
+The original Fortran program wrote **only column 0 (unclumped)** to its `.out` file. All existing `.out` files, and figures made from them, are therefore unclumped. In the GUI, **column** next to **Plot:** switches between the two; the default is unclumped.
 
 **Undefined last value.** For a single-layer run, the original Fortran never computes the waveform at the top height. Python returns `NaN` there and sets `waveform_defined[-1] = False`. Multi-layer runs do compute it.
 
@@ -407,6 +409,21 @@ print("ground return:", result.wvfm[0])
 | Agreement | same as the Fortran compiled in double precision (to ~1e-16) | identical to the original Fortran |
 
 The two precisions differ by about one millionth, which is the rounding of 32-bit numbers. That difference has no scientific meaning.
+
+### What "default real" and "real8" mean
+
+Both are the **same Fortran code**; only the number of bytes used to store each decimal number differs.
+
+* **Default real (32-bit, single precision, about 7 significant digits).** In Fortran a variable declared `real` gets 4 bytes unless told otherwise. GORT's source uses plain `real`, so a normal compile (`gfortran gort_lidar.f90 ...`) gives 32-bit arithmetic. **This is how the original executable was built.** Python equivalent: `precision="single"`.
+* **real8 (64-bit, double precision, about 16 significant digits).** "real8" means an 8-byte real (the old spelling is `real*8`). It is the same, unedited source compiled with the gfortran flag `-fdefault-real-8`, which makes every `real` 8 bytes. It was never used for production runs; it is used here to check Python's double mode. Python equivalent: `precision="double"`.
+
+### What settings the existing TEAK and HARV outputs were made with
+
+* **TEAK** (`Tree Segmentation/Gort/Gort.out`, 237 files, all TEAK): **default real (32-bit), unclumped**, run with the Linux executable on the JPL server (GCC 8.5.0). Of the 211 outputs whose input is still on disk, 200 are reproduced exactly by `precision="single"`. The other 11 differ in the 6th decimal of a few numbers because of the Linux maths library (`expf`); with that emulated, they are identical too. None match the 64-bit build. The other 26 were made from inputs that were later rewritten.
+* **HARV**: no HARV outputs are on the development PC (the HARV notebook read `Gort.out/2025_03_09` on the JPL server), so this could not be checked. They were most likely made with the same executable, so also 32-bit and unclumped. The local HARV inputs have foliage density `nan`; see `analysis/translation/reconstruct_harv_inputs.py`.
+* **After GORT** the analysis notebooks (for example `TEAK_lidz_by_height.ipynb`) process the output further. The foliage curves are plotted as `fp × 2`. The waveforms are smoothed with a Gaussian (sigma = int(0.6/dz) + 1 levels) and extended 10 m below the ground. That is not part of GORT; `analysis/translation/paper_figures.py` repeats it.
+
+**To reproduce an existing output:** use `precision="single"` and column 0 (`result.wvfm[:, 0]`, and so on). For new work, `precision="double"` is more accurate; the difference is only rounding.
 
 Checked on 24 Dec 2026: the original program's existing `.out` files in `Lidar Simulation/OrigGORTOutput` and `Tree Segmentation/Gort/Gort.out` that have their `.in` on disk (725 files, 1.2 million numbers) were reproduced digit for digit with `precision="single"`. In 56 of them a few numbers differ in the 6th decimal place, because of the Linux maths library the old executable used.
 
