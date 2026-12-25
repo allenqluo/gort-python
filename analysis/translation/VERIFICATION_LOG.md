@@ -85,3 +85,14 @@ Compiling the Fortran reference and launching fresh unsigned `.exe` files many t
 - Fortran default real on the same 23 inputs: 57,196/57,196 values identical to Python (results/paper/fig11_12_fortran_check.csv).
 - Not the exact paper run: the paper version read Gort.out/2025_03_31 (JPL server), whose inputs are not on this PC.
   Plots 002, 012, 019, 020, 044 differ (2025_03_29 used custom per-plot CD/H); the others match the paper's shapes.
+
+## 2026-12-25: HARV inputs
+- The 51 local HARV inputs (Tree Segmentation/Gort/Gort.in/2025_03_09) all have foliage density (column 2) = nan; 4 have
+  no trees. No HARV Fortran outputs exist on this PC (the HARV notebook read Gort.out/2025_03_09 on the JPL server), so
+  the historical scan contained no HARV.
+- reconstruct_harv_inputs.py fills Fa = small_footprint_lidar_LAI / Li_dz_sum (the formula of the TEAK tables; LAI from
+  HARV_smfp_LAI.csv, Li_dz_sum from output/2025_03_03) -> reference/harv_reconstructed (47 inputs, 1-4 cohorts).
+  Not guaranteed equal to the server's HARV inputs.
+- check_input_folder.py on them: default real Fortran vs Python single 81,318/81,318 identical; real8 vs double
+  81,293/81,318 identical, max |diff| 5.6e-16 (Fortran runtime exp/tan rounding, as for TEAK).
+  Per file: results/harv_reconstructed_check.csv.

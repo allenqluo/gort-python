@@ -38,6 +38,10 @@ EXAMPLES = {
     "TEAK_010: 2 cohorts, 39 m (Gort_100)": HERE / "reference/examples/TEAK_010.in",
     "TEAK_019: 3 cohorts, 37 m (Gort_100)": HERE / "reference/examples/TEAK_019.in",
     "TEAK_043: 2 cohorts, 11 m (Gort_400)": HERE / "reference/examples/TEAK_043.in",
+    # HARV: Fa rebuilt (no Fortran .out on this PC), see reconstruct_harv_inputs.py
+    "HARV_016: 4 cohorts (Gort_100, Fa rebuilt)": HERE / "reference/harv_reconstructed/Gort_100/HARV_016.in",
+    "HARV_045: 4 cohorts (Gort_400, Fa rebuilt)": HERE / "reference/harv_reconstructed/Gort_400/HARV_045.in",
+    "HARV_037: 3 cohorts (Gort_400, Fa rebuilt)": HERE / "reference/harv_reconstructed/Gort_400/HARV_037.in",
     "redwood single layer (gort_python/gort.in)": HERE / "reference/gort_python_sample.in",
     "two profiles (gort_model/gort.in)": HERE / "reference/two_profiles_sample.in",
 }

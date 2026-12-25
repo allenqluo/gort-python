@@ -239,7 +239,7 @@ The table at the top has **one row per crown layer**. Its 12 columns are the par
 | **Remove last** | Removes the bottom row (at least one row stays) |
 | **Load gort.in…** | Fills the table from an existing `.in` file |
 | **Save gort.in…** | Saves the table as a `.in` file |
-| **Example:** drop-down | Loads a real input. TEAK_013, TEAK_010, TEAK_019 and TEAK_043 are multi-cohort TEAK plots (2–3 cohorts); copies of them and of their original Fortran outputs are in `analysis/translation/reference/examples/`. Also available: a redwood single layer and a two-layer case. |
+| **Example:** drop-down | Loads a real input. TEAK_013, TEAK_010, TEAK_019 and TEAK_043 are multi-cohort TEAK plots (2–3 cohorts); copies of them and of their original Fortran outputs are in `analysis/translation/reference/examples/`. HARV_016, HARV_045 and HARV_037 are multi-cohort HARV plots (3–4 cohorts) from `analysis/translation/reference/harv_reconstructed/`. Their foliage density was rebuilt because it was missing from the local inputs, and there is no stored Fortran output for them, so use **3. Run Fortran + Python**. Also available: a redwood single layer and a two-layer case. |
 
 All rows must have the same zenith. If a value is invalid, a message explains which profile is wrong and why (see section 11).
 
