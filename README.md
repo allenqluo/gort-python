@@ -6,6 +6,10 @@ runs the original Fortran and the Python version side by side and compares them.
 GORT computes, for a canopy described by one or more crown layers (cohorts), the foliage profile, gap probability,
 dP/dz and the lidar waveform as a function of height.
 
+> **📖 [User guide (gort-core/USAGE.md)](gort-core/USAGE.md): start here.** Installation, every input parameter, the
+> `.in` format, running GORT from Python, the command line or the GUI, the outputs, clumped vs unclumped, single vs
+> double precision (default real vs real8), and the settings your existing TEAK/HARV outputs were made with.
+
 ## What is here
 
 | Part | What it does |
