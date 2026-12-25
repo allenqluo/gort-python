@@ -158,6 +158,22 @@ def run_fortran(profiles, build, compiler, workdir, log=print):
     return read_reference(out), note
 
 
+def fortran_available(compiler=DEFAULT_COMPILER):
+    """(True, "") if the Fortran source and gfortran are present, else (False, reason for the user)."""
+    import shutil
+    if not SOURCE.exists():
+        return False, (f"the Fortran source is not installed (expected {SOURCE}). Set \"fortran_dir\" in "
+                       "analysis/translation/local_config.json")
+    if not (Path(compiler).exists() or shutil.which(str(compiler))):
+        return False, f"gfortran not found ({compiler}). Set the gfortran: box or \"gfortran\" in local_config.json"
+    return True, ""
+
+
+def run_python_only(profiles, precisions):
+    """Python results only, {precision: GortResult}, for when the Fortran is unavailable."""
+    return {p: run_gort(profiles, precision=p) for p in precisions}
+
+
 def compare(profiles, build="real8", compiler=DEFAULT_COMPILER, emulate_mingw=False, workdir=None, log=print):
     """Run one Fortran build and the matching Python precision; return a Comparison."""
     extra, precision, rtol, atol = BUILDS[build]

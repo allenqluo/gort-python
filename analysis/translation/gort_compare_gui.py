@@ -48,6 +48,7 @@ class App(tk.Tk):
         self.rows = []
         self.results = {}
         self.legacy = None
+        self.python_only = None      # ({precision: result}, reason) when the Fortran is not available
         self.messages = queue.Queue()
         self._build_widgets()
         # Start with a real multi-cohort TEAK input, not a synthetic single layer.
@@ -157,8 +158,8 @@ class App(tk.Tk):
         if rows == getattr(self, "_rows_shown", None):
             return
         self._rows_shown = rows
-        had_results = bool(self.results) or self.legacy is not None
-        self.results, self.legacy = {}, None
+        had_results = bool(self.results) or self.legacy is not None or self.python_only is not None
+        self.results, self.legacy, self.python_only = {}, None, None
         self.redraw()                     # cohort panel shows the edited profiles
         if had_results:
             self.match_text.set("Inputs changed since the last run: press 3. Run Fortran + Python.")
@@ -180,7 +181,7 @@ class App(tk.Tk):
         for p in profiles:
             self.add_row([getattr(p, f) for f in gb.INPUT_FIELDS])
         # New input: drop results of the previous input and show the new cohorts.
-        self.results, self.legacy = {}, None
+        self.results, self.legacy, self.python_only = {}, None, None
         self._rows_shown = self.read_rows()
         self.redraw()
 
@@ -219,13 +220,20 @@ class App(tk.Tk):
         self.run_button.state(["disabled"])
         self.status.set("running ...")
         self.summary.delete("1.0", "end")
-        self.legacy = None
+        self.legacy = self.python_only = None
         args = (profiles, builds, self.compiler.get(), self.emulate.get())
         threading.Thread(target=self._worker, args=args, daemon=True).start()
 
     def _worker(self, profiles, builds, compiler, emulate):
         log = lambda text: self.messages.put(("log", text))
         try:
+            ok, reason = gb.fortran_available(compiler)
+            if not ok:
+                precisions = [{"real8": "double", "default_real": "single"}[b] for b in builds]
+                log(f"No Fortran comparison: {reason}")
+                log("Running Python only (" + ", ".join(precisions) + ") ...")
+                self.messages.put(("python_only", (gb.run_python_only(profiles, precisions), reason)))
+                return
             workdir = gb.new_workdir()
             results = {}
             for b in builds:
@@ -244,6 +252,13 @@ class App(tk.Tk):
                 elif kind == "error":
                     self.run_button.state(["!disabled"]); self.status.set("error")
                     messagebox.showerror("Run failed", payload)
+                elif kind == "python_only":
+                    self.run_button.state(["!disabled"])
+                    self.results, self.legacy = {}, None
+                    self.python_only = payload
+                    self.summary.insert("end", "Python only: the Fortran was not run, so there is no comparison.\n")
+                    self.status.set("Python only (no Fortran)")
+                    self.redraw()
                 elif kind == "done":
                     self.run_button.state(["!disabled"])
                     self.results, workdir = payload
@@ -290,7 +305,7 @@ class App(tk.Tk):
             values, report = gb.compare_legacy_output(profiles, path)
         except Exception as exc:
             messagebox.showerror("Cannot compare", str(exc)); return
-        self.results = {}
+        self.results, self.python_only = {}, None
         self.legacy = (values, report)
         self.summary.delete("1.0", "end")
         lines = [f"Existing output: {path}", f"Input: {source}",
@@ -317,6 +332,13 @@ class App(tk.Tk):
         messages = []
         if self.legacy is not None:
             messages += self._draw_legacy(ax, field)
+        if self.python_only is not None:
+            runs, reason = self.python_only
+            for k, (prec, res) in enumerate(runs.items()):
+                py = np.asarray(getattr(res, field), dtype=float)
+                py = py[:, col] if py.ndim == 2 else py
+                ax.plot(py, res.height_levels, color="tab:blue", lw=1.5, ls="-" if k == 0 else "--",
+                        label=f"Python {prec}")
         for b, comp in self.results.items():
             py = np.asarray(getattr(comp.python, field), dtype=float)
             ref = comp.fortran[field]
@@ -337,7 +359,10 @@ class App(tk.Tk):
             ax.legend(fontsize=9)
         self.figure.tight_layout()
         self.canvas.draw_idle()
-        if messages:
+        if self.python_only is not None:
+            self.match_text.set("No Fortran comparison: " + self.python_only[1] + ".\nShowing the Python result only.")
+            self.match_label.configure(fg="darkorange3")
+        elif messages:
             self.match_text.set(f"{self.plot_field.get()}{column}:\n" + "\n".join(messages))
             ok = all(", 0 differ," in m or "within the file's" in m for m in messages)
             self.match_label.configure(fg="darkgreen" if ok else "darkred")

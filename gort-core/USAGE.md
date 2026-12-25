@@ -28,7 +28,7 @@ This package (`gort`) is an exact Python translation of the original Fortran pro
 You need Python 3.10 or newer, plus NumPy. Matplotlib is only needed for plotting and the GUI.
 
 ```sh
-cd H:/Work/Projects/GORT/gort-core
+cd gort-python/gort-core
 python -m pip install -e .
 ```
 
@@ -207,7 +207,7 @@ python -m gort my_forest.in my_forest.out --precision single
 The GUI runs GORT and compares the Python result with the original Fortran. Full instructions are in section 8.
 
 ```sh
-python H:/Work/Projects/GORT/analysis/translation/gort_compare_gui.py
+python analysis/translation/gort_compare_gui.py
 ```
 
 ---
@@ -215,6 +215,20 @@ python H:/Work/Projects/GORT/analysis/translation/gort_compare_gui.py
 ## 8. The comparison GUI
 
 The GUI lets you type or load GORT inputs and run both the **original Fortran** and the **Python** version on them. It then shows how closely they agree, as numbers and as plots. It can also check `.out` files that the original Fortran produced earlier.
+
+**What it can do**
+
+| Feature | Details |
+|---|---|
+| Enter your own inputs | Editable table, one row per crown layer (cohort), 12 GORT parameters with units. Add or remove layers. |
+| Load and save `.in` files | **Load gort.in…** / **Save gort.in…**, same format as the original program. |
+| Real examples | Multi-cohort TEAK plots (with their original Fortran outputs) and HARV plots in the **Example:** list. |
+| Run Fortran and Python on the same input | Two builds: 64-bit (real8) vs Python double, and the Fortran as written (32-bit) vs Python single. |
+| Python only, without the Fortran | If the Fortran source or gfortran is missing, a run shows the Python curves, and the message box says there is no Fortran comparison and why. |
+| Check existing `.out` files | Compares stored outputs of the original program with Python, number by number (no Fortran needed). |
+| Plots | Python vs Fortran overlay for waveform, gap probability, dP/dz, foliage profile or effective profile (unclumped or clumped), plus a cohort panel showing each layer's foliage profile and their sum. |
+| Agreement message | Under the plot: how many values are identical and the largest difference, green when they agree, red when they differ. |
+| Stays consistent | Editing a value, adding or removing a layer, or loading a new input clears the results of the old input and redraws the cohort panel. |
 
 ### Starting it
 
@@ -224,7 +238,8 @@ python analysis/translation/gort_compare_gui.py
 
 Requirements:
 * Python with NumPy and matplotlib.
-* To run the Fortran: gfortran and the original Fortran source. **The Fortran source is not in the repository.** Put `gort_lidar.f90` (and `original_driver.f90`) in a folder, copy `analysis/translation/local_config.example.json` to `local_config.json` and set `fortran_dir` and `gfortran` there (or set the environment variables `GORT_FORTRAN_DIR` and `GORT_GFORTRAN`). Without it, **3. Run Fortran + Python** stops with a message saying where the source is expected.
+* To run the Fortran: gfortran and the original Fortran source. **The Fortran source is not in the repository.** Put `gort_lidar.f90` (and `original_driver.f90`) in a folder, copy `analysis/translation/local_config.example.json` to `local_config.json` and set `fortran_dir` and `gfortran` there (or set the environment variables `GORT_FORTRAN_DIR` and `GORT_GFORTRAN`).
+* **Without the Fortran** the GUI still works. **3. Run Fortran + Python** runs Python only and plots the Python curves (solid line = double, dashed = single). The message box, in orange, says *No Fortran comparison* and gives the reason, for example where the source was expected.
 * Checking existing `.out` files (**Compare existing gort.out…**) needs neither gfortran nor the Fortran source.
 
 The window has four parts, from top to bottom: the input table, the build options, the run buttons, and the results (summary on the left, plots on the right).
@@ -321,7 +336,7 @@ The `.out` file stores six decimals, so differences up to 5e-7 are only rounding
 Each run writes its `gort.in`, the Fortran output, logs and a `comparison_*.json` to:
 
 ```
-H:/Work/Projects/GORT/analysis/translation/results/gui_runs/<date_time>/
+analysis/translation/results/gui_runs/<date_time>/
 ```
 
 Compiled Fortran programs are kept in `results/gui_runs/_build/`. The GUI never changes your original files.
@@ -330,7 +345,8 @@ Compiled Fortran programs are kept in `results/gui_runs/_build/`. The GUI never 
 
 | Problem | Fix |
 |---|---|
-| "Fortran compiler not found" | Set the correct gfortran path in the **gfortran:** box |
+| Message box says "No Fortran comparison: the Fortran source is not installed" | Set `fortran_dir` in `analysis/translation/local_config.json` (see Starting it). Python results are still shown. |
+| Message box says "No Fortran comparison: gfortran not found" | Set the correct gfortran path in the **gfortran:** box or in `local_config.json` |
 | Antivirus warning when running | The GUI compiles and starts a small Fortran program. Add an antivirus exclusion for `analysis/translation/results/`. |
 | "Invalid input" message | A value is missing, not a number, or outside its range (section 4) |
 | A note about "debug print of fp(10)" | Harmless. The original Fortran has a debug print that fails for layers with fewer than 10 height levels; the comparison is rerun without that check. |
@@ -417,8 +433,8 @@ GORT stops with a clear message instead of producing nonsense.
 
 | What | Where |
 |---|---|
-| The Python package | `H:/Work/Projects/GORT/gort-core/src/gort/` |
+| The Python package | `gort-core/src/gort/` |
 | Technical notes (translation decisions, precision, legacy quirks) | `gort-core/README.md` |
-| Comparison with the Fortran (scripts, figures, GUI) | `H:/Work/Projects/GORT/analysis/translation/` |
+| Comparison with the Fortran (scripts, figures, GUI) | `analysis/translation/` |
 | Record of what was checked and the results | `analysis/translation/VERIFICATION_LOG.md` |
 | Original Fortran source (not in the repository) | the folder set as `fortran_dir` in `analysis/translation/local_config.json` |
