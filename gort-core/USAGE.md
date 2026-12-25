@@ -241,6 +241,8 @@ The table at the top has **one row per crown layer**. Its 12 columns are the par
 | **Save gort.in…** | Saves the table as a `.in` file |
 | **Example:** drop-down | Loads a real input. TEAK_013, TEAK_010, TEAK_019 and TEAK_043 are multi-cohort TEAK plots (2–3 cohorts); copies of them and of their original Fortran outputs are in `analysis/translation/reference/examples/`. HARV_016, HARV_045 and HARV_037 are multi-cohort HARV plots (3–4 cohorts) from `analysis/translation/reference/harv_reconstructed/`. Their foliage density was rebuilt because it was missing from the local inputs, and there is no stored Fortran output for them, so use **3. Run Fortran + Python**. Also available: a redwood single layer and a two-layer case. |
 
+**Entering your own values:** click any cell and type a new value. You can start from an example or a loaded file and change it, or build a canopy from scratch with **Add profile**. After you press Enter or click into another cell, the cohort panel redraws with the new profiles. Results from the previous inputs are cleared, and the message box says *Inputs changed since the last run*. Then press **3. Run Fortran + Python** to run both programs on your values. Use **Save gort.in…** to keep them.
+
 All rows must have the same zenith. If a value is invalid, a message explains which profile is wrong and why (see section 11).
 
 ### Step 2: choose what to compare

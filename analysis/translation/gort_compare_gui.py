@@ -68,7 +68,7 @@ class App(tk.Tk):
             ttk.Label(self.table, text=h, anchor="center", justify="center").grid(row=0, column=j + 1, padx=1)
         buttons = ttk.Frame(top)
         buttons.pack(fill="x", padx=4, pady=2)
-        ttk.Button(buttons, text="Add profile", command=lambda: self.add_row(self._last_row())).pack(side="left")
+        ttk.Button(buttons, text="Add profile", command=lambda: (self.add_row(self._last_row()), self.table_edited())).pack(side="left")
         ttk.Button(buttons, text="Remove last", command=self.remove_row).pack(side="left", padx=4)
         ttk.Button(buttons, text="Load gort.in...", command=self.load_file).pack(side="left")
         ttk.Button(buttons, text="Save gort.in...", command=self.save_file).pack(side="left", padx=4)
@@ -138,6 +138,8 @@ class App(tk.Tk):
             e = ttk.Entry(self.table, width=12, justify="right")
             e.insert(0, str(v))
             e.grid(row=r, column=j + 1, padx=1, pady=1)
+            e.bind("<Return>", lambda ev: self.table_edited())
+            e.bind("<FocusOut>", lambda ev: self.table_edited())
             entries.append(e)
         self.rows.append((label, entries))
 
@@ -147,6 +149,21 @@ class App(tk.Tk):
             label.destroy()
             for e in entries:
                 e.destroy()
+            self.table_edited()
+
+    def table_edited(self):
+        """After a value is changed, or a profile added/removed: results of the old inputs no longer apply."""
+        rows = self.read_rows()
+        if rows == getattr(self, "_rows_shown", None):
+            return
+        self._rows_shown = rows
+        had_results = bool(self.results) or self.legacy is not None
+        self.results, self.legacy = {}, None
+        self.redraw()                     # cohort panel shows the edited profiles
+        if had_results:
+            self.match_text.set("Inputs changed since the last run: press 3. Run Fortran + Python.")
+            self.match_label.configure(fg="black")
+            self.status.set("inputs changed")
 
     def _last_row(self):
         return [e.get() for e in self.rows[-1][1]] if self.rows else DEFAULT_ROW
@@ -164,6 +181,7 @@ class App(tk.Tk):
             self.add_row([getattr(p, f) for f in gb.INPUT_FIELDS])
         # New input: drop results of the previous input and show the new cohorts.
         self.results, self.legacy = {}, None
+        self._rows_shown = self.read_rows()
         self.redraw()
 
     def load_file(self):
@@ -197,6 +215,7 @@ class App(tk.Tk):
         builds = [b for b, on in (("real8", self.use_real8.get()), ("default_real", self.use_single.get())) if on]
         if not builds:
             messagebox.showerror("Nothing to run", "Select at least one Fortran build"); return
+        self._rows_shown = self.read_rows()
         self.run_button.state(["disabled"])
         self.status.set("running ...")
         self.summary.delete("1.0", "end")
@@ -266,6 +285,7 @@ class App(tk.Tk):
             profiles = gb.profiles_from_rows(self.read_rows())
         except ValueError as exc:
             messagebox.showerror("Invalid input", str(exc)); return
+        self._rows_shown = self.read_rows()
         try:
             values, report = gb.compare_legacy_output(profiles, path)
         except Exception as exc:
