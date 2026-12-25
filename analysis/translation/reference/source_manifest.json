@@ -1,0 +1,7 @@
+{
+  "module_source": "C:\\Users\\allen\\Desktop\\Work\\Scripts\\Lidar Simulation\\model\\gort_lidar.f90",
+  "module_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+  "original_driver_sha256": "1fb22273059df10c2467ca2758e79e4c6b5b5437864953574925be1da87b6b4f",
+  "date": "2026-11-25",
+  "note": "Original source bytes preserved. reference_driver.f90 exports both columns; no scientific module edits."
+}

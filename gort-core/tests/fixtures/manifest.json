@@ -1,0 +1,837 @@
+{
+  "compiler": "GNU Fortran (GCC) 13.2.0",
+  "flags": [
+    "-O0",
+    "-fcheck=all",
+    "-fbacktrace",
+    "-fdefault-real-8"
+  ],
+  "single_flags": [
+    "-O0",
+    "-fcheck=all",
+    "-fbacktrace"
+  ],
+  "note": "fixtures/*.npz: real8 build; fixtures/single/*.npz: default_real build",
+  "cases": [
+    {
+      "case": "redwood_input",
+      "origin": "Original gort_python/gort.in; freshly recomputed reference",
+      "inputs": [
+        {
+          "dens_tree": 0.01164796152551838,
+          "dens_foliage": 3.5172066033621774,
+          "h1": 10.840888426200992,
+          "h2": 23.924626240465678,
+          "dz": 0.1,
+          "horz_radius": 4.163124,
+          "vert_radius": 7.710250666666668,
+          "zenith": 0.0,
+          "rhol": 0.4291,
+          "taul": 0.4239,
+          "rhos": 0.35156,
+          "pft": 1
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "f5b5e606ebe83d5e7187eecaaa372b45f2c7142a562f7f677f44c72b5e4a9383",
+      "output_sha256": "922dc4f9eb8fb3bf5f58db27f964761ae71d1e2d9d8c8908f9eb396755772d57"
+    },
+    {
+      "case": "two_profiles_input",
+      "origin": "Original gort_model/model/gort.in; freshly recomputed reference",
+      "inputs": [
+        {
+          "dens_tree": 0.4202,
+          "dens_foliage": 2.2731,
+          "h1": 2.2602,
+          "h2": 16.9604,
+          "dz": 0.1,
+          "horz_radius": 0.5716,
+          "vert_radius": 2.2601,
+          "zenith": 0.0,
+          "rhol": 0.4291,
+          "taul": 0.4239,
+          "rhos": 0.3516,
+          "pft": 1
+        },
+        {
+          "dens_tree": 0.0191,
+          "dens_foliage": 1.8032,
+          "h1": 2.1484,
+          "h2": 19.6999,
+          "dz": 0.1,
+          "horz_radius": 0.5421,
+          "vert_radius": 2.1483,
+          "zenith": 0.0,
+          "rhol": 0.4312,
+          "taul": 0.4776,
+          "rhos": 0.3516,
+          "pft": 7
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "eea25dd2253e576a54c0d2f44338cabef3b28f373f7536774cccd9ec17edc8e8",
+      "output_sha256": "684a1d379f0fbc2569ca0d232dd86cb9baf128589bb070fb120f750e2640371b"
+    },
+    {
+      "case": "pft_01",
+      "origin": "Synthetic PFT coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 1
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "a7d9836613aca5507a1e88415f1c7f9132a8908d5ded99ac037cbe4ed3e970cb",
+      "output_sha256": "ab90ab0db5e8d14ca345852c2336d549584b8c5ff371a035fefdc42d57f19fe5"
+    },
+    {
+      "case": "pft_02",
+      "origin": "Synthetic PFT coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 2
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "d5ef5e2aaec785729bde3e596cbcf4190c71b0ccac5eecb28cc1e53693e42035",
+      "output_sha256": "ab90ab0db5e8d14ca345852c2336d549584b8c5ff371a035fefdc42d57f19fe5"
+    },
+    {
+      "case": "pft_03",
+      "origin": "Synthetic PFT coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 3
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "43ff6942e324d91d1f33912c5b102b8a882c39f65823a166e3b11f3bfb5f6f94",
+      "output_sha256": "ab90ab0db5e8d14ca345852c2336d549584b8c5ff371a035fefdc42d57f19fe5"
+    },
+    {
+      "case": "pft_04",
+      "origin": "Synthetic PFT coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 4
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "437010ce30985090019b428336a6fb51a6a580c186323c09809c319381bdd9b9",
+      "output_sha256": "dfd88692f1659f996a0ca2eb0c08bf0df39dcff46fda4f446784324abe556671"
+    },
+    {
+      "case": "pft_05",
+      "origin": "Synthetic PFT coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 5
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "d466c2c28f40c6a23674c0581b34aef16e37682c85bd0accee61ec9727584cff",
+      "output_sha256": "dfd88692f1659f996a0ca2eb0c08bf0df39dcff46fda4f446784324abe556671"
+    },
+    {
+      "case": "pft_06",
+      "origin": "Synthetic PFT coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 6
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "b75b192f40afa6e6f49a7a157d9bda8ffb0738d3223303915ce45e53f806032f",
+      "output_sha256": "ab90ab0db5e8d14ca345852c2336d549584b8c5ff371a035fefdc42d57f19fe5"
+    },
+    {
+      "case": "pft_07",
+      "origin": "Synthetic PFT coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 7
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "62af415e962762e6a3983ac13d9ab7f3aef7aa6032e15f260893bb9c168101ac",
+      "output_sha256": "d8d3fd0c44e2f6e3ef4f9d6a7fb73c69e8b2e1e45dcaa3bc8ce5655e3bc1b2a4"
+    },
+    {
+      "case": "pft_08",
+      "origin": "Synthetic PFT coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 8
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "6f931e6cb5381aec28c1cb68ad818a04e47f5a3fdf0344def9864a1dc0a732c3",
+      "output_sha256": "d8d3fd0c44e2f6e3ef4f9d6a7fb73c69e8b2e1e45dcaa3bc8ce5655e3bc1b2a4"
+    },
+    {
+      "case": "pft_09",
+      "origin": "Synthetic PFT coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 9
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "24c6b3fc3578caa690ec19344230cd9873a8680e680ff9ffb6b057daf1d13c2c",
+      "output_sha256": "ab90ab0db5e8d14ca345852c2336d549584b8c5ff371a035fefdc42d57f19fe5"
+    },
+    {
+      "case": "pft_10",
+      "origin": "Synthetic PFT coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 10
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "f1b4d1599ab7ec69d29ce570263187475858483e20575887c98743f734b6c64a",
+      "output_sha256": "d8d3fd0c44e2f6e3ef4f9d6a7fb73c69e8b2e1e45dcaa3bc8ce5655e3bc1b2a4"
+    },
+    {
+      "case": "pft_11",
+      "origin": "Synthetic PFT coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 11
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "4bd52ac34c2e98aa0db99ae5a0b74305887dffdf86c69379481e587104e092b8",
+      "output_sha256": "d8d3fd0c44e2f6e3ef4f9d6a7fb73c69e8b2e1e45dcaa3bc8ce5655e3bc1b2a4"
+    },
+    {
+      "case": "pft_12",
+      "origin": "Synthetic PFT coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 12
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "23f5c293b2877b32c09254206dbc868ce3323c7544b99d78c28c8d96156ff245",
+      "output_sha256": "8f612f77bfd3dddce14b1c3207582f3ca066fdd02d8a391c50449e004418ce45"
+    },
+    {
+      "case": "pft_13",
+      "origin": "Synthetic PFT coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 13
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "cc62cafbb1647f461293d1e6cee935b83aa70f1d448280ba0eb9c4f307fcbcda",
+      "output_sha256": "8f612f77bfd3dddce14b1c3207582f3ca066fdd02d8a391c50449e004418ce45"
+    },
+    {
+      "case": "pft_14",
+      "origin": "Synthetic PFT coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 14
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "a8bd5454a2961fd2b531a759f9a79467a307c651469d8a94b39c8bdf43bce879",
+      "output_sha256": "8f612f77bfd3dddce14b1c3207582f3ca066fdd02d8a391c50449e004418ce45"
+    },
+    {
+      "case": "pft_15",
+      "origin": "Synthetic PFT coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 15
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "adee2fdecedb491f671e5a754aa4c3866f62c405945764cabb29fedfa54ca664",
+      "output_sha256": "8f612f77bfd3dddce14b1c3207582f3ca066fdd02d8a391c50449e004418ce45"
+    },
+    {
+      "case": "pft_16",
+      "origin": "Synthetic PFT coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 16
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "ac70d16b352cc700261620b634dbd155919f673e3a435cbf97514b5dda662cc9",
+      "output_sha256": "8f612f77bfd3dddce14b1c3207582f3ca066fdd02d8a391c50449e004418ce45"
+    },
+    {
+      "case": "zenith_15",
+      "origin": "Synthetic angular coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 15.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 1
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "568fce9a243dcf31923d9a624ec8ac01d0af69dd6266f3f36897ab8160aba636",
+      "output_sha256": "be26a9a4364b14241d99f45ae088332ed5b00ca7641af06f1b02c4d909f30016"
+    },
+    {
+      "case": "zenith_35",
+      "origin": "Synthetic angular coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 35.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 1
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "b805724129291d5e28a9d9cf2199fb819cf8c10e5ac3d1e939840ee844fce38c",
+      "output_sha256": "b6f56f4c7bb5ab418324e32655b4ef8ddfd017b1c6b463248456887d62611e6b"
+    },
+    {
+      "case": "zenith_60",
+      "origin": "Synthetic angular coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 60.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 1
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "432b155d8d47a9150b1185774000ef6f53cd876b696a014eaa1ba25eaa906c21",
+      "output_sha256": "71f377c63e671737adac55de5e0a5bb08f6295ef84bd36530bbd504985a1c06d"
+    },
+    {
+      "case": "zenith_80",
+      "origin": "Synthetic angular coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 80.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 1
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "b275ae5bd9e894f2dda99d4b08495e85e09bafbdd9105e070e09f3427f0b5bc1",
+      "output_sha256": "3a0f5617b7058d3efbd1a5ad226d2b65b5c0831185b81e86a427d24160437172"
+    },
+    {
+      "case": "overlapping_bounds",
+      "origin": "Synthetic geometry/edge coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 10.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 1
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "0eaeb91c0a28bb626009e7003844a49dd580f85a82cd40d844d334bd29b12933",
+      "output_sha256": "aa97a190234dd4d643f4c2169ceb11deb98751752d68380b09627d38907ca26a"
+    },
+    {
+      "case": "ground_truncated",
+      "origin": "Synthetic geometry/edge coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 2.0,
+          "h2": 7.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 5.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 1
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "d90d6a729f501aaf3b02ef9f295e8f2702e82e6bb74627a3283bb66351fd88db",
+      "output_sha256": "a79a71d8f7fc97526810a76b267bde89f0edd2ea705c57d0ef8fd44b4bbec948"
+    },
+    {
+      "case": "both_bounds_truncated",
+      "origin": "Synthetic geometry/edge coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 1.0,
+          "h2": 2.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 4.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 1
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "3f94171c91480febf67e774603ce68c70ca9d501ae1349d27aad0b7169a5107c",
+      "output_sha256": "75d29d6016418f37d11e5d17f575c0fae05b2229105361a2057da3b6169847c8"
+    },
+    {
+      "case": "fractional_top",
+      "origin": "Synthetic geometry/edge coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.037,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 1
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "d5abf8855d1a126f62eda780a4d72122a811e99fdd7f9d6e0d5cb0e18152124b",
+      "output_sha256": "71ccbcda9cf75b4c554169f6c25e538c2d486beb6db37f6fbc64511da997d5bf"
+    },
+    {
+      "case": "rounding_threshold",
+      "origin": "Synthetic geometry/edge coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.00005,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 1
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "57fdb56d4815cd5bb830adab3c21efd402a4700c16f8f3208ea9695421c01750",
+      "output_sha256": "b3aad635e56aba0ab30513535636b5ee792c8b13e8ccd1b79fb2a063233659ab"
+    },
+    {
+      "case": "zero_tree_density",
+      "origin": "Synthetic geometry/edge coverage",
+      "inputs": [
+        {
+          "dens_tree": 0.0,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 1
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "669bff0a2d87b03f6eb7a2c497bd3e6ab336e4da6cf0b5c8b9eab5ff87fb47d1",
+      "output_sha256": "8325cecdbd033b31b7048ada0326c544c401a09a08a94879c590ead50e0d1ac1"
+    },
+    {
+      "case": "two_mixed_grids",
+      "origin": "Synthetic interpolation",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 1
+        },
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 16.0,
+          "h2": 31.037,
+          "dz": 0.25,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 7
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "125a320ef52cf2214c8dc9808a1eba6d7a1873bdd535e61c19d54c2d8b5235fd",
+      "output_sha256": "9937ace2d2401fbd5123c85bf48582a1688336058a83f6a5f05e63a3e6ccd33a"
+    },
+    {
+      "case": "three_profiles",
+      "origin": "Synthetic multilayer",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 1
+        },
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 16.0,
+          "h2": 31.037,
+          "dz": 0.25,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 7
+        },
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 2.0,
+          "h2": 7.0,
+          "dz": 0.15,
+          "horz_radius": 2.1,
+          "vert_radius": 5.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 12
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "0d36c8499e1bfbe7200ee4c21bade1266c9d51a7788dd090a37259defcd6190e",
+      "output_sha256": "348e99ffa03b2520f4600d4824e98f883b019f31b77781d5f0d3ee89ef7cc161"
+    },
+    {
+      "case": "two_different_optics",
+      "origin": "Synthetic optical averaging",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 1
+        },
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 0.0,
+          "rhol": 0.31,
+          "taul": 0.2,
+          "rhos": 0.18,
+          "pft": 1
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "8d492d33ff14d74a88eab6a3d5e26ef251e09caa453cdc29694c43508a804c14",
+      "output_sha256": "93150b7759741c910936d31cd82d02a08f361fe6dc704d8aa2f7c7c8d6bdfb0f"
+    },
+    {
+      "case": "two_oblique",
+      "origin": "Synthetic multilayer angle",
+      "inputs": [
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 22.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 35.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 1
+        },
+        {
+          "dens_tree": 0.02,
+          "dens_foliage": 1.3,
+          "h1": 8.0,
+          "h2": 29.0,
+          "dz": 0.1,
+          "horz_radius": 2.1,
+          "vert_radius": 3.0,
+          "zenith": 35.0,
+          "rhol": 0.43,
+          "taul": 0.42,
+          "rhos": 0.35,
+          "pft": 7
+        }
+      ],
+      "source_sha256": "a07c70dc2bd336f1dc93f0940258fc1b132aa6edd2d952dfc148e0d94905e7fe",
+      "input_sha256": "51567050ca078b0cedfb50aaeb8413585272dfec63aad602c0e0056ad08ff9a9",
+      "output_sha256": "565999fbf0d8f32309bef507d9c9e435b3dc2d6ece6c14428ef81b3523c25bad"
+    }
+  ]
+}

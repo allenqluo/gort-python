@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+*.mod
+*.o
+*.exe
+
+# The original Fortran GORT is not part of this repository (see analysis/translation/local_paths.py)
+*.f90
+!analysis/translation/reference_driver.f90
+*.f
+*.for
+
+# Machine-specific paths
+analysis/translation/local_config.json
+
+# Generated outputs (rebuild with the scripts; the evidence is summarised in VERIFICATION_LOG.md)
+analysis/translation/results/
+analysis/translation/figures/historical/*
+!analysis/translation/figures/historical/summary.png

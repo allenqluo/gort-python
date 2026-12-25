@@ -1,0 +1,6 @@
+{
+  "fortran_dir": "C:/path/to/folder/with/gort_lidar.f90 and original_driver.f90",
+  "gfortran": "C:/path/to/gcc/bin/gfortran.exe",
+  "legacy_roots": ["C:/path/to/Lidar Simulation", "C:/path/to/Tree Segmentation"],
+  "tree_segmentation": "C:/path/to/Tree Segmentation"
+}
